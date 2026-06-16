@@ -1,0 +1,20 @@
+{
+  "name": "AstroEnergy",
+  "short_name": "AstroEnergy",
+  "description": "Discover your energy levels based on current planetary positions",
+  "start_url": "/astroenergy/",
+  "scope": "/astroenergy/",
+  "display": "standalone",
+  "background_color": "#0a0a2e",
+  "theme_color": "#0a0a2e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "health", "entertainment"]
+}
