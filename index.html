@@ -4,115 +4,149 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0a0a2e">
-  <meta name="description" content="Discover your energy based on moon, sun and planets of the solar system">
+  <meta name="description" content="Discover your personal energy levels based on the current positions of the Moon, Sun, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, and Neptune.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AstroEnergy">
+  <!-- Open Graph -->
+  <meta property="og:title" content="AstroEnergy">
+  <meta property="og:description" content="Discover your cosmic energy from planetary positions.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icons/icon.svg">
   <base href="/astroenergy/">
-  <title>AstroEnergy</title>
+  <title>AstroEnergy — Discover Your Cosmic Energy</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Starfield background -->
+
+  <!-- Animated starfield background -->
   <div class="starfield" aria-hidden="true">
     <div class="stars stars-sm"></div>
     <div class="stars stars-md"></div>
     <div class="stars stars-lg"></div>
   </div>
 
-  <!-- Install button -->
-  <button id="install-btn" class="install-btn hidden" aria-label="Install App">
-    <span>⬇</span> <span id="install-btn-text">Install App</span>
-  </button>
+  <!-- Nebula ambient glows -->
+  <div class="nebula nebula-1" aria-hidden="true"></div>
+  <div class="nebula nebula-2" aria-hidden="true"></div>
+  <div class="nebula nebula-3" aria-hidden="true"></div>
 
   <div id="app">
-    <!-- Header -->
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
     <header class="site-header">
       <div class="header-inner">
         <div class="logo">
-          <img src="icons/icon.svg" alt="" class="logo-icon" width="36" height="36">
-          <span class="logo-text">AstroEnergy</span>
+          <img src="icons/icon.svg" alt="AstroEnergy" class="logo-icon" width="36" height="36">
+          <span class="logo-text">✨ AstroEnergy</span>
         </div>
+
         <div class="header-right">
-          <time id="clock" class="clock" aria-live="off"></time>
-          <div class="lang-wrapper">
-            <label for="lang-select" class="sr-only" id="lang-label">Language</label>
-            <select id="lang-select" class="lang-select" aria-label="Language">
+          <time id="clock" class="clock" aria-live="off" aria-atomic="true"></time>
+
+          <div class="lang-wrapper" style="display:flex;align-items:center;gap:5px;">
+            <span aria-hidden="true" style="font-size:.95rem;opacity:.65;">🌐</span>
+            <label for="lang-select" class="sr-only">Language</label>
+            <select id="lang-select" class="lang-select" aria-label="Select language">
               <!-- Populated by app.js -->
             </select>
           </div>
+
+          <button id="install-btn" class="install-btn hidden" type="button" aria-label="Install AstroEnergy as an app">
+            <span aria-hidden="true">⬇</span>
+            <span id="install-btn-text">Install App</span>
+          </button>
         </div>
       </div>
     </header>
 
     <main>
-      <!-- Hero / Overall Energy -->
+
+      <!-- ── Hero / Overall Energy Score ──────────────────────────────── -->
       <section class="hero-section" aria-labelledby="your-energy-label">
         <p id="app-tagline" class="tagline">Discover Your Cosmic Energy</p>
         <h1 id="your-energy-label" class="section-title">Your Energy Today</h1>
 
-        <div class="overall-ring-container">
+        <!-- Circular progress ring -->
+        <div class="overall-ring-container" role="img" aria-label="Overall energy score">
           <svg class="ring-svg" viewBox="0 0 220 220" aria-hidden="true">
-            <!-- Background ring -->
+            <!-- Track ring (r=90, circumference=565.49) -->
             <circle cx="110" cy="110" r="90" class="ring-bg"/>
-            <!-- Progress ring -->
-            <circle id="energy-ring" cx="110" cy="110" r="90"
+            <!-- Animated progress ring -->
+            <circle
+              id="energy-ring"
+              cx="110" cy="110" r="90"
               class="ring-progress"
               transform="rotate(-90 110 110)"
-              style="stroke-dasharray: 565.49; stroke-dashoffset: 565.49;"/>
+              style="stroke-dasharray:565.49;stroke-dashoffset:565.49;"
+            />
           </svg>
           <div class="ring-content">
             <div class="overall-score-wrap">
-              <span id="overall-score" class="overall-score">--</span>
-              <span class="score-unit">%</span>
+              <span id="overall-score" class="overall-score" aria-live="polite">--</span>
+              <span class="score-unit" aria-hidden="true">%</span>
             </div>
             <span id="overall-label" class="overall-label">Overall Energy</span>
           </div>
         </div>
 
-        <p id="energy-message" class="energy-message"></p>
+        <p id="energy-message" class="energy-message" aria-live="polite"></p>
       </section>
 
-      <!-- Moon Phase -->
+      <!-- ── Moon Phase ────────────────────────────────────────────────── -->
       <section class="moon-section" aria-labelledby="moon-phase-label">
         <h2 id="moon-phase-label" class="section-title">Moon Phase</h2>
         <div class="moon-card">
-          <div class="moon-visual-wrap">
-            <div id="moon-visual" class="moon-visual" role="img" aria-label="Moon phase visual"></div>
+          <div class="moon-visual-wrap" aria-hidden="true">
+            <div
+              id="moon-visual"
+              class="moon-visual"
+              role="img"
+              aria-label="Moon phase illustration"
+            ></div>
           </div>
           <div class="moon-info">
             <p id="moon-phase-name" class="moon-phase-name">—</p>
-            <div class="moon-illumination">
-              <span class="illumination-icon">💡</span>
-              <span id="moon-illumination" class="illumination-value">—</span>
+            <div class="moon-illumination" aria-label="Lunar illumination">
+              <span class="illumination-icon" aria-hidden="true">💡</span>
+              <span id="moon-illumination" class="illumination-value" aria-live="polite">—</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Planets Grid -->
+      <!-- ── Planets Grid ──────────────────────────────────────────────── -->
       <section class="planets-section" aria-label="Planetary energy readings">
-        <div id="planets-grid" class="planets-grid">
-          <!-- Cards injected by app.js -->
+        <div
+          id="planets-grid"
+          class="planets-grid"
+          role="list"
+          aria-label="Planet energy cards"
+        >
+          <!-- Planet cards injected by app.js -->
         </div>
       </section>
+
     </main>
 
+    <!-- ── Footer ─────────────────────────────────────────────────────── -->
     <footer class="site-footer">
       <p id="footer-text" class="footer-text">Energy updates daily • Based on planetary positions</p>
     </footer>
-  </div>
 
-  <!-- Scripts — order matters (dependencies first) -->
+  </div><!-- /#app -->
+
+  <!-- Scripts — order matters: astro → energy → i18n → app -->
   <script src="js/astro.js"></script>
   <script src="js/energy.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
+
 </body>
 </html>
